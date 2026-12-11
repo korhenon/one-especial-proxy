@@ -13,9 +13,9 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from claude_gpt_gateway.auth import Credential, CredentialStore
-from claude_gpt_gateway.config import Config
-from claude_gpt_gateway.server import Handler, serve
+from one_especial_proxy.auth import Credential, CredentialStore
+from one_especial_proxy.config import Config
+from one_especial_proxy.server import Handler, serve
 
 SSE_TEXT_STREAM = [
     ('response.created', {"response": {"id": "resp_it1", "model": "gpt-6.1-sol", "status": "in_progress"}}),
@@ -300,7 +300,7 @@ class TestIntegration(unittest.TestCase):
                 "reset_at": 1234567890,
             },
         }
-        with mock.patch("claude_gpt_gateway.server.upstream.fetch_usage", return_value=report) as fetch:
+        with mock.patch("one_especial_proxy.server.upstream.fetch_usage", return_value=report) as fetch:
             req = urllib.request.Request(
                 f"{self.base}/v1/usage", headers={"x-api-key": "it-local-key"}
             )

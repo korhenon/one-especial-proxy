@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Запуск claude-gpt-gateway (порт из config.json, по умолчанию 8317).
+# Запуск one-especial-proxy (порт из config.json, по умолчанию 8317).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

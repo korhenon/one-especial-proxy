@@ -11,10 +11,10 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from claude_gpt_gateway.__main__ import main
-from claude_gpt_gateway.auth import Credential
-from claude_gpt_gateway.client_settings import apply_client_settings, merge_settings, settings_fragment
-from claude_gpt_gateway.config import Config
+from one_especial_proxy.__main__ import main
+from one_especial_proxy.auth import Credential
+from one_especial_proxy.client_settings import apply_client_settings, merge_settings, settings_fragment
+from one_especial_proxy.config import Config
 
 
 class TestClientSettings(unittest.TestCase):
@@ -105,8 +105,8 @@ class TestContextCommands(unittest.TestCase):
                 "id": "gpt-example", "display_name": "Example GPT", "context_window": 500000,
                 "max_context_window": 872000, "supported_reasoning_levels": ["low", "max"],
             }]
-            with mock.patch("claude_gpt_gateway.__main__.CredentialStore") as store, \
-                 mock.patch("claude_gpt_gateway.__main__.RemoteModelRegistry", return_value=registry):
+            with mock.patch("one_especial_proxy.__main__.CredentialStore") as store, \
+                 mock.patch("one_especial_proxy.__main__.RemoteModelRegistry", return_value=registry):
                 store.return_value.get_valid_access_token.return_value = ("fake", Credential(type="siwc"))
                 out = io.StringIO()
                 with contextlib.redirect_stdout(out):

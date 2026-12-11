@@ -27,7 +27,7 @@
       "properties": {
         "chatgptUsage.gatewayConfigPath": {
           "type": "string",
-          "default": "~/claude-gpt/gateway/config.json",
+          "default": "~/one-especial-proxy/config.json",
           "description": "Path to the local gateway config.json."
         },
         "chatgptUsage.refreshIntervalMinutes": {

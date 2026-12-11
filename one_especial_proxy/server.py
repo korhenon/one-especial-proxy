@@ -45,13 +45,13 @@ def session_id_for(payload: dict) -> str:
     metadata = payload.get("metadata") or {}
     user_id = metadata.get("user_id") if isinstance(metadata, dict) else None
     if isinstance(user_id, str) and user_id:
-        return hashlib.sha256(("claude-gpt:" + user_id).encode()).hexdigest()[:32]
+        return hashlib.sha256(("one-especial-proxy:" + user_id).encode()).hexdigest()[:32]
     return uuid.uuid4().hex
 
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    server_version = f"claude-gpt-gateway/{__version__}"
+    server_version = f"one-especial-proxy/{__version__}"
     config: Config
     store: CredentialStore
     models: RemoteModelRegistry
@@ -440,7 +440,7 @@ def serve(config: Config) -> None:
     )
     httpd = ThreadingHTTPServer((config.host, config.port), handler_cls)
     httpd.daemon_threads = True
-    _log(config, f"claude-gpt-gateway слушает http://{config.host}:{config.port}")
+    _log(config, f"one-especial-proxy слушает http://{config.host}:{config.port}")
     _log(config, f"upstream: {config.upstream_base_url}/responses, auth_dir: {config.auth_dir}")
     try:
         httpd.serve_forever()

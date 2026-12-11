@@ -14,12 +14,12 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from claude_gpt_gateway import upstream
-from claude_gpt_gateway.auth import Credential
-from claude_gpt_gateway.config import Config, is_loopback, load
-from claude_gpt_gateway.models_registry import RemoteModelRegistry
-from claude_gpt_gateway.server import Handler, serve
-from claude_gpt_gateway.translate_request import RequestTranslator
+from one_especial_proxy import upstream
+from one_especial_proxy.auth import Credential
+from one_especial_proxy.config import Config, is_loopback, load
+from one_especial_proxy.models_registry import RemoteModelRegistry
+from one_especial_proxy.server import Handler, serve
+from one_especial_proxy.translate_request import RequestTranslator
 
 
 def sse(events, *, named=False):
@@ -367,7 +367,7 @@ class TestListenerConfig(unittest.TestCase):
             Config(host=host, api_keys=["key"]).validate_listener()
 
     def test_startup_rejects_unsafe_listener_before_touching_credentials(self):
-        with mock.patch("claude_gpt_gateway.server.CredentialStore") as store:
+        with mock.patch("one_especial_proxy.server.CredentialStore") as store:
             with self.assertRaises(ValueError):
                 serve(Config(host="0.0.0.0", api_keys=[]))
             store.assert_not_called()

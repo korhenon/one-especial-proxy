@@ -3,15 +3,15 @@
 ## Структура проекта
 
 ```
-claude-gpt-gateway/
+one-especial-proxy/
 ├── gateway.py                        # Точка входа CLI
 ├── init_config.py                    # Безопасный генератор config.json (0600)
 ├── config.example.json               # Шаблон конфигурации
 ├── claude-code.gateway-settings.example.json  # Пример фрагмента ~/.claude/settings.json
-├── local.claude-gpt.plist.template   # Шаблон автозапуска launchd для macOS
+├── local.one-especial-proxy.plist.template    # Шаблон автозапуска launchd для macOS
 ├── start.sh / stop.sh                # Портативные скрипты запуска/остановки
 ├── pyproject.toml / requirements.txt # Метаданные пакета и опциональный certifi
-├── claude_gpt_gateway/
+├── one_especial_proxy/
 │   ├── __main__.py                   # CLI-команды (serve, login, status, models, ...)
 │   ├── config.py                     # Загрузка и строгая валидация config.json
 │   ├── auth.py                       # OAuth PKCE (SIWC и Codex), блокировки и refresh

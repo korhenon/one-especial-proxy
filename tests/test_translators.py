@@ -7,10 +7,10 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from claude_gpt_gateway.translate_request import (
+from one_especial_proxy.translate_request import (
     RequestTranslator, build_name_map, budget_to_effort, normalize_schema, shorten_call_id,
 )
-from claude_gpt_gateway.translate_response import (
+from one_especial_proxy.translate_response import (
     StreamTranslator, convert_non_stream, map_stop_reason, map_usage, sanitize_tool_id,
 )
 

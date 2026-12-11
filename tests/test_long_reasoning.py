@@ -4,8 +4,8 @@ import sys
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from claude_gpt_gateway.config import Config
-from claude_gpt_gateway.translate_request import RequestTranslator
+from one_especial_proxy.config import Config
+from one_especial_proxy.translate_request import RequestTranslator
 
 
 class TestLongReasoning(unittest.TestCase):

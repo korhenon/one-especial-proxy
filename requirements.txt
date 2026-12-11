@@ -1,4 +1,4 @@
-# Шлюз claude-gpt-gateway написан на чистом stdlib Python 3.10+ —
+# Шлюз one-especial-proxy написан на чистом stdlib Python 3.10+ —
 # обязательных зависимостей нет.
 #
 # Единственный рекомендуемый пакет — CA-сертификаты. На macOS с Python из

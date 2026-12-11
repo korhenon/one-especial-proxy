@@ -1,4 +1,4 @@
-"""CLI шлюза: python3 -m claude_gpt_gateway <команда> [--config путь]
+"""CLI шлюза: python3 -m one_especial_proxy <команда> [--config путь]
 
 Команды:
   serve       — запустить сервер (по умолчанию)
@@ -262,7 +262,7 @@ def _cmd_serve(cfg: config_module.Config, store: CredentialStore) -> int:
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="claude_gpt_gateway", description=__doc__)
+    parser = argparse.ArgumentParser(prog="one_especial_proxy", description=__doc__)
     parser.add_argument(
         "command",
         nargs="?",

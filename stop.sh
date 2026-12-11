@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Останавливает процесс claude-gpt-gateway, относящийся к этой директории.
+# Останавливает процесс one-especial-proxy, относящийся к этой директории.
 set -uo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

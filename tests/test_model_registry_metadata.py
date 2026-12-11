@@ -11,8 +11,8 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from claude_gpt_gateway.models_registry import FAILED_REFRESH_BACKOFF, RemoteModelRegistry
-from claude_gpt_gateway.upstream import UpstreamError
+from one_especial_proxy.models_registry import FAILED_REFRESH_BACKOFF, RemoteModelRegistry
+from one_especial_proxy.upstream import UpstreamError
 
 
 class _ObservedLock:
@@ -44,12 +44,12 @@ class TestModelRegistryMetadata(unittest.TestCase):
     def setUp(self):
         self.now = 0.0
         clock = mock.patch(
-            "claude_gpt_gateway.models_registry.time.monotonic",
+            "one_especial_proxy.models_registry.time.monotonic",
             side_effect=lambda: self.now,
         )
         clock.start()
         self.addCleanup(clock.stop)
-        fetch = mock.patch("claude_gpt_gateway.models_registry.upstream.fetch_models")
+        fetch = mock.patch("one_especial_proxy.models_registry.upstream.fetch_models")
         self.fetch = fetch.start()
         self.addCleanup(fetch.stop)
         self.fetch.return_value = [{"slug": "model-a", "display_name": "Model A"}]

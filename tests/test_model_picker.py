@@ -14,10 +14,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from claude_gpt_gateway.__main__ import main
-from claude_gpt_gateway.client_settings import apply_client_settings, merge_settings, settings_fragment
-from claude_gpt_gateway.config import Config
-from claude_gpt_gateway.model_picker import fetch_picker_catalog, merge_picker, picker_rows, sync_picker
+from one_especial_proxy.__main__ import main
+from one_especial_proxy.client_settings import apply_client_settings, merge_settings, settings_fragment
+from one_especial_proxy.config import Config
+from one_especial_proxy.model_picker import fetch_picker_catalog, merge_picker, picker_rows, sync_picker
 
 CATALOG = [
     {"id": "gpt-6.1-sol", "display_name": "GPT-6.1 Sol", "source": "siwc", "max_input_tokens": 500000},
@@ -98,7 +98,7 @@ class TestPicker(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "settings.json"
             path.write_text('{"model":"gpt-6-astra","enabledPlugins":{"keep":true}}')
-            with mock.patch("claude_gpt_gateway.client_settings.fetch_picker_catalog", return_value=CATALOG):
+            with mock.patch("one_especial_proxy.client_settings.fetch_picker_catalog", return_value=CATALOG):
                 apply_client_settings(self.config(), str(path))
             result = json.loads(path.read_text())
             self.assertEqual(result["model"], "gpt-6-astra")
@@ -111,9 +111,9 @@ class TestPicker(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "settings.json"
             path.write_text('{}')
-            with mock.patch("claude_gpt_gateway.model_picker.fetch_picker_catalog", return_value=CATALOG):
+            with mock.patch("one_especial_proxy.model_picker.fetch_picker_catalog", return_value=CATALOG):
                 self.assertTrue(sync_picker(self.config(), str(path))[2])
-                with mock.patch("claude_gpt_gateway.model_picker._atomic_write_json") as write:
+                with mock.patch("one_especial_proxy.model_picker._atomic_write_json") as write:
                     self.assertFalse(sync_picker(self.config(), str(path))[2])
                     write.assert_not_called()
 
@@ -124,7 +124,7 @@ class TestPicker(unittest.TestCase):
             settings = Path(tmp) / "settings.json"
             settings.write_text('{"keep":true}')
             out = io.StringIO()
-            with mock.patch("claude_gpt_gateway.model_picker.fetch_picker_catalog", side_effect=ValueError("offline")), contextlib.redirect_stdout(out):
+            with mock.patch("one_especial_proxy.model_picker.fetch_picker_catalog", side_effect=ValueError("offline")), contextlib.redirect_stdout(out):
                 self.assertEqual(main(["sync-models", "--hook", "--config", str(cfg), "--settings-path", str(settings)]), 0)
             self.assertTrue(json.loads(out.getvalue())["suppressOutput"])
             self.assertEqual(settings.read_text(), '{"keep":true}')

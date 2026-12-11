@@ -1,4 +1,4 @@
-# claude-gpt-gateway
+# one-especial-proxy
 
 Локальный HTTP-шлюз, позволяющий использовать **Claude Code** (VS Code и CLI) поверх вашей подписки **ChatGPT** (OAuth PKCE: официальный *Sign in with ChatGPT* или Codex flow).
 
@@ -8,7 +8,7 @@
 Claude Code (VS Code / CLI)
    │ Anthropic Messages API (POST /v1/messages, SSE)
    ▼
-claude-gpt-gateway (http://127.0.0.1:8317)
+one-especial-proxy (http://127.0.0.1:8317)
    ├─ 1. Проверка локального API-ключа (api_keys)
    ├─ 2. Разрешение / маппинг модели (model_map + живой каталог SIWC)
    ├─ 3. Автообновление OAuth-токенов (межпроцессный flock + ротация)
@@ -35,8 +35,8 @@ Codex flow:            POST https://chatgpt.com/backend-api/codex/responses
 ### 1. Клонирование и установка CA-сертификатов (macOS)
 
 ```bash
-git clone <URL_РЕПОЗИТОРИЯ> claude-gpt-gateway
-cd claude-gpt-gateway
+git clone <URL_РЕПОЗИТОРИЯ> one-especial-proxy
+cd one-especial-proxy
 ```
 
 > [!TIP]
@@ -135,7 +135,7 @@ python3 gateway.py models --remote
 
 ## Справочник команд CLI
 
-Запуск через `python3 gateway.py <команда>` или `python3 -m claude_gpt_gateway <команда>`:
+Запуск через `python3 gateway.py <команда>` или `python3 -m one_especial_proxy <команда>`:
 
 | Команда | Назначение |
 | --- | --- |
@@ -168,10 +168,10 @@ python3 vscode-usage/package_vsix.py
 code --install-extension chatgpt-usage-0.1.0.vsix --force
 ```
 
-Если репозиторий лежит не в `~/claude-gpt/gateway`, укажите путь к вашему конфигу в настройках VS Code:
+Если репозиторий лежит не в `~/one-especial-proxy`, укажите путь к вашему конфигу в настройках VS Code:
 
 ```json
-"chatgptUsage.gatewayConfigPath": "/путь/к/claude-gpt-gateway/config.json"
+"chatgptUsage.gatewayConfigPath": "/путь/к/one-especial-proxy/config.json"
 ```
 
 > [!NOTE]
@@ -185,15 +185,15 @@ code --install-extension chatgpt-usage-0.1.0.vsix --force
 
 ```bash
 mkdir -p logs
-sed "s|__GATEWAY_DIR__|$(pwd)|g" local.claude-gpt.plist.template > ~/Library/LaunchAgents/local.claude-gpt.plist
-launchctl load ~/Library/LaunchAgents/local.claude-gpt.plist
+sed "s|__GATEWAY_DIR__|$(pwd)|g" local.one-especial-proxy.plist.template > ~/Library/LaunchAgents/local.one-especial-proxy.plist
+launchctl load ~/Library/LaunchAgents/local.one-especial-proxy.plist
 ```
 
 Отключение автозапуска:
 
 ```bash
-launchctl unload ~/Library/LaunchAgents/local.claude-gpt.plist
-rm -f ~/Library/LaunchAgents/local.claude-gpt.plist
+launchctl unload ~/Library/LaunchAgents/local.one-especial-proxy.plist
+rm -f ~/Library/LaunchAgents/local.one-especial-proxy.plist
 ```
 
 ---
@@ -227,7 +227,7 @@ node --test vscode-usage/extension.test.js
 
 ## Откат настроек Claude Code
 
-1. Остановите шлюз: `./stop.sh` (и при необходимости `launchctl unload ~/Library/LaunchAgents/local.claude-gpt.plist`).
+1. Остановите шлюз: `./stop.sh` (и при необходимости `launchctl unload ~/Library/LaunchAgents/local.one-especial-proxy.plist`).
 2. Удалите из `settings.json` VS Code блок `claudeCode.environmentVariables` и `claudeCode.disableLoginPrompt`.
 3. Удалите блок `modelPicker` и hook `sync-models` из `~/.claude/settings.json`.
 4. Перезагрузите окно VS Code (`Developer: Reload Window`).

@@ -63,7 +63,7 @@ SIWC_SCOPES = "openid profile email offline_access resource.invoke chatgpt.token
 SIWC_RESOURCE = "https://api.openai.com/v1"
 # Документация требует именно 127.0.0.1 (не localhost), путь /auth/callback.
 SIWC_REDIRECT_URI = f"http://127.0.0.1:{REDIRECT_PORT}/auth/callback"
-SIWC_AGENT_NAME_HINT = "claude-gpt-gateway"
+SIWC_AGENT_NAME_HINT = "one-especial-proxy"
 SIWC_INFERENCE_BASE_URL = "https://api.openai.com/v1"
 SIWC_DIRECT_TOKEN_SCOPE = "chatgpt.tokens.use.direct"
 _UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
@@ -371,7 +371,7 @@ class CredentialStore:
         files = self.list_files()
         if not files:
             raise AuthError(
-                "В auth-каталоге нет credential. Сначала выполни: python3 -m claude_gpt_gateway login"
+                "В auth-каталоге нет credential. Сначала выполни: python3 -m one_especial_proxy login"
             )
         existing: list[tuple[float, str]] = []
         for path in files:
@@ -381,7 +381,7 @@ class CredentialStore:
                 continue
         if not existing:
             raise AuthError(
-                "В auth-каталоге нет credential. Сначала выполни: python3 -m claude_gpt_gateway login"
+                "В auth-каталоге нет credential. Сначала выполни: python3 -m one_especial_proxy login"
             )
         existing.sort(reverse=True)
         return self.load(existing[0][1])

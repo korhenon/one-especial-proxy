@@ -17,13 +17,13 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from claude_gpt_gateway import __main__ as cli_module
-from claude_gpt_gateway import auth as auth_module
-from claude_gpt_gateway import config as config_module
-from claude_gpt_gateway import server as server_module
-from claude_gpt_gateway import upstream as upstream_module
-from claude_gpt_gateway.translate_request import RequestTranslator, normalize_schema
-from claude_gpt_gateway.translate_response import StreamTranslator, map_usage
+from one_especial_proxy import __main__ as cli_module
+from one_especial_proxy import auth as auth_module
+from one_especial_proxy import config as config_module
+from one_especial_proxy import server as server_module
+from one_especial_proxy import upstream as upstream_module
+from one_especial_proxy.translate_request import RequestTranslator, normalize_schema
+from one_especial_proxy.translate_response import StreamTranslator, map_usage
 
 
 class TestConfigValidationAndPaths(unittest.TestCase):
@@ -156,7 +156,7 @@ class TestUpstreamFixes(unittest.TestCase):
 
         for payload in (b"[]", b"not-json"):
             with self.subTest(payload=payload):
-                with mock.patch("claude_gpt_gateway.upstream._opener") as opener:
+                with mock.patch("one_especial_proxy.upstream._opener") as opener:
                     opener.return_value.open.return_value = FakeResp(payload)
                     with self.assertRaises(upstream_module.UpstreamError) as ctx:
                         upstream_module.fetch_models("http://example.invalid/v1", "tok")
@@ -216,7 +216,7 @@ class TestServerStreamingFixes(unittest.TestCase):
             thread.start()
             try:
                 err = upstream_module.UpstreamError(502, "Upstream down", '{"error":"boom"}')
-                with mock.patch("claude_gpt_gateway.upstream.open_stream", side_effect=err):
+                with mock.patch("one_especial_proxy.upstream.open_stream", side_effect=err):
                     conn = http.client.HTTPConnection("127.0.0.1", server.server_address[1], timeout=5)
                     conn.request(
                         "POST",

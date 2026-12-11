@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from claude_gpt_gateway.upstream import UpstreamError, _normalize_usage
+from one_especial_proxy.upstream import UpstreamError, _normalize_usage
 
 
 class TestNormalizeUsage(unittest.TestCase):

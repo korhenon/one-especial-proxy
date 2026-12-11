@@ -30,11 +30,11 @@
             "command": "python3",
             "args": [
               "-I",
-              "/path/to/claude-gpt-gateway/gateway.py",
+              "/path/to/one-especial-proxy/gateway.py",
               "sync-models",
               "--hook",
               "--config",
-              "/path/to/claude-gpt-gateway/config.json",
+              "/path/to/one-especial-proxy/config.json",
               "--settings-path",
               "~/.claude/settings.json"
             ],

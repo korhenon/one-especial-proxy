@@ -7,13 +7,13 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from claude_gpt_gateway.translate_response import (
+from one_especial_proxy.translate_response import (
     COMMENTARY_SIGNATURE,
     StreamTranslator,
     convert_non_stream,
     map_stop_reason,
 )
-from claude_gpt_gateway.upstream import UpstreamError
+from one_especial_proxy.upstream import UpstreamError
 
 
 def event(name, **data):

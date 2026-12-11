@@ -3,14 +3,14 @@
 <!-- Автозапуск шлюза при входе в macOS.
      Установить из корня репозитория:
        mkdir -p logs
-       sed "s|__GATEWAY_DIR__|$(pwd)|g" local.claude-gpt.plist.template > ~/Library/LaunchAgents/local.claude-gpt.plist
-       launchctl load ~/Library/LaunchAgents/local.claude-gpt.plist
+       sed "s|__GATEWAY_DIR__|$(pwd)|g" local.one-especial-proxy.plist.template > ~/Library/LaunchAgents/local.one-especial-proxy.plist
+       launchctl load ~/Library/LaunchAgents/local.one-especial-proxy.plist
      Убрать:
-       launchctl unload ~/Library/LaunchAgents/local.claude-gpt.plist -->
+       launchctl unload ~/Library/LaunchAgents/local.one-especial-proxy.plist -->
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>local.claude-gpt</string>
+  <string>local.one-especial-proxy</string>
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>

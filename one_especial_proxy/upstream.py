@@ -61,7 +61,7 @@ def build_headers(access_token: str, account_id: str, model: str, session_id: st
 
 
 SIWC_USER_AGENT = (
-    f"claude-gpt-gateway ({platform.system().lower() or 'unknown'}; "
+    f"one-especial-proxy ({platform.system().lower() or 'unknown'}; "
     f"{platform.machine().lower() or 'unknown'})"
 )
 

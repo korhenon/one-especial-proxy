@@ -17,8 +17,8 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import init_config as init_config_module
-from claude_gpt_gateway import auth as auth_module
-from claude_gpt_gateway.auth import Credential, CredentialStore, SIWC_STATE_FILE
+from one_especial_proxy import auth as auth_module
+from one_especial_proxy.auth import Credential, CredentialStore, SIWC_STATE_FILE
 
 
 WAIT_TIMEOUT = 10

@@ -13,8 +13,8 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from claude_gpt_gateway import auth as auth_module
-from claude_gpt_gateway.auth import (
+from one_especial_proxy import auth as auth_module
+from one_especial_proxy.auth import (
     SIWC_BOOTSTRAP_CLIENT_ID,
     SIWC_DIRECT_TOKEN_SCOPE,
     SIWC_RESOURCE,
@@ -26,10 +26,10 @@ from claude_gpt_gateway.auth import (
     _validate_siwc_token_response,
     login_siwc,
 )
-from claude_gpt_gateway.config import Config, load as load_config
-from claude_gpt_gateway.server import Handler
-from claude_gpt_gateway.translate_request import RequestTranslator
-from claude_gpt_gateway.upstream import build_headers_siwc
+from one_especial_proxy.config import Config, load as load_config
+from one_especial_proxy.server import Handler
+from one_especial_proxy.translate_request import RequestTranslator
+from one_especial_proxy.upstream import build_headers_siwc
 
 
 class TestFastModeConfig(unittest.TestCase):
@@ -83,7 +83,7 @@ class TestSSLHint(unittest.TestCase):
 
     def test_tls_context_uses_certifi_when_present(self):
         import ssl
-        from claude_gpt_gateway import tls
+        from one_especial_proxy import tls
         ctx = tls.get_context()
         # контекст создан и проверка сертификатов НЕ отключена
         self.assertTrue(ctx.check_hostname)
@@ -404,7 +404,7 @@ class TestSIWCIntegration(unittest.TestCase):
             model_map={"gpt-6.1-sol": "gpt-6.1-sol"}, strict_models=True,
             default_model="gpt-6.1-sol", timeout_seconds=30,
         )
-        from claude_gpt_gateway.models_registry import RemoteModelRegistry
+        from one_especial_proxy.models_registry import RemoteModelRegistry
         Handler.config = cls.config
         Handler.store = store
         Handler.models = RemoteModelRegistry(cls.config.siwc_upstream_base_url)
@@ -424,7 +424,7 @@ class TestSIWCIntegration(unittest.TestCase):
         _MockSIWCBackend.models_payload = None
         # Each test starts with a cold catalog; inference now refreshes the
         # registry too, so sharing it would hide the expected HTTP GET.
-        from claude_gpt_gateway.models_registry import RemoteModelRegistry
+        from one_especial_proxy.models_registry import RemoteModelRegistry
         Handler.models = RemoteModelRegistry(self.config.siwc_upstream_base_url)
 
     def _get(self, path, key="siwc-key"):
@@ -558,7 +558,7 @@ class TestRemoteModelRegistry(unittest.TestCase):
     """Юнит-тесты кэша каталога (mock fetch_models)."""
 
     def test_filters_and_caches(self):
-        from claude_gpt_gateway.models_registry import RemoteModelRegistry
+        from one_especial_proxy.models_registry import RemoteModelRegistry
         reg = RemoteModelRegistry("http://example.invalid/v1", ttl=60)
         calls = []
 
@@ -566,7 +566,7 @@ class TestRemoteModelRegistry(unittest.TestCase):
             calls.append(token)
             return [{"slug": "m1", "display_name": "M1"}]
 
-        with mock.patch("claude_gpt_gateway.models_registry.upstream.fetch_models", side_effect=fake_fetch):
+        with mock.patch("one_especial_proxy.models_registry.upstream.fetch_models", side_effect=fake_fetch):
             first = reg.get("tok")
             second = reg.get("tok")
         self.assertEqual([m["id"] for m in first], ["m1"])
@@ -575,13 +575,13 @@ class TestRemoteModelRegistry(unittest.TestCase):
         self.assertEqual(reg.slugs(), {"m1"})
 
     def test_upstream_error_keeps_stale_cache(self):
-        from claude_gpt_gateway.models_registry import RemoteModelRegistry
-        from claude_gpt_gateway.upstream import UpstreamError
+        from one_especial_proxy.models_registry import RemoteModelRegistry
+        from one_especial_proxy.upstream import UpstreamError
         reg = RemoteModelRegistry("http://example.invalid/v1", ttl=0)
-        with mock.patch("claude_gpt_gateway.models_registry.upstream.fetch_models",
+        with mock.patch("one_especial_proxy.models_registry.upstream.fetch_models",
                         return_value=[{"slug": "m1", "display_name": "M1"}]):
             reg.get("tok")
-        with mock.patch("claude_gpt_gateway.models_registry.upstream.fetch_models",
+        with mock.patch("one_especial_proxy.models_registry.upstream.fetch_models",
                         side_effect=UpstreamError(500, "boom", "{}")):
             stale = reg.get("tok", force=True)
         self.assertEqual([m["id"] for m in stale], ["m1"])
@@ -589,7 +589,7 @@ class TestRemoteModelRegistry(unittest.TestCase):
 
     def test_fetch_models_filters_visibility(self):
         import io
-        from claude_gpt_gateway.upstream import fetch_models
+        from one_especial_proxy.upstream import fetch_models
         payload = json.dumps({"models": [
             {"slug": "a", "visibility": "list"},
             {"slug": "b", "visibility": "hidden"},
@@ -603,7 +603,7 @@ class TestRemoteModelRegistry(unittest.TestCase):
             def __exit__(self, *a):
                 return False
 
-        with mock.patch("claude_gpt_gateway.upstream._opener") as opener:
+        with mock.patch("one_especial_proxy.upstream._opener") as opener:
             opener.return_value.open.return_value = FakeResp(payload)
             result = fetch_models("http://x/v1", "tok")
         self.assertEqual([m["slug"] for m in result], ["a"])

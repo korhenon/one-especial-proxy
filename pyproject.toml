@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "claude-gpt-gateway"
+name = "one-especial-proxy"
 version = "0.1.0"
 description = "Local Anthropic Messages API to OpenAI Responses API gateway for Claude Code (ChatGPT OAuth / SIWC)."
 readme = "README.md"
@@ -14,7 +14,7 @@ dependencies = []
 tls = ["certifi>=2024.2.2"]
 
 [project.scripts]
-claude-gpt-gateway = "claude_gpt_gateway.__main__:main"
+one-especial-proxy = "one_especial_proxy.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["claude_gpt_gateway*"]
+include = ["one_especial_proxy*"]
