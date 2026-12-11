@@ -1,0 +1,52 @@
+{
+  "env": {
+    "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "0",
+    "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "128000",
+    "API_TIMEOUT_MS": "1800000",
+    "CLAUDE_STREAM_IDLE_TIMEOUT_MS": "1800000",
+    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "272000",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL_SUPPORTED_CAPABILITIES": "effort,xhigh_effort,max_effort,thinking,adaptive_thinking,interleaved_thinking",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL_SUPPORTED_CAPABILITIES": "effort,xhigh_effort,max_effort,thinking,adaptive_thinking,interleaved_thinking",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL_SUPPORTED_CAPABILITIES": "effort,xhigh_effort,max_effort,thinking,adaptive_thinking,interleaved_thinking"
+  },
+  "modelPicker": {
+    "options": [
+      {
+        "model": "gpt-6.1-sol",
+        "label": "GPT-6.1 Sol",
+        "description": "[gateway] Пример: актуальный список генерирует clientconfig и обновляет SessionStart hook"
+      }
+    ],
+    "replaceBuiltInOptions": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3",
+            "args": [
+              "-I",
+              "/path/to/claude-gpt-gateway/gateway.py",
+              "sync-models",
+              "--hook",
+              "--config",
+              "/path/to/claude-gpt-gateway/config.json",
+              "--settings-path",
+              "~/.claude/settings.json"
+            ],
+            "timeout": 20,
+            "statusMessage": "Обновление списка GPT-моделей шлюза"
+          }
+        ]
+      }
+    ]
+  },
+  "effortLevel": "xhigh",
+  "alwaysThinkingEnabled": true,
+  "showThinkingSummaries": true,
+  "autoCompactEnabled": true
+}

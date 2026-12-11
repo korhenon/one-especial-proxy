@@ -1,0 +1,43 @@
+{
+  "name": "chatgpt-usage",
+  "displayName": "ChatGPT Usage",
+  "description": "Shows ChatGPT subscription usage in the VS Code status bar.",
+  "publisher": "local",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:chatgptUsage.refresh"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "chatgptUsage.refresh",
+        "title": "ChatGPT Usage: Refresh"
+      }
+    ],
+    "configuration": {
+      "title": "ChatGPT Usage",
+      "properties": {
+        "chatgptUsage.gatewayConfigPath": {
+          "type": "string",
+          "default": "~/claude-gpt/gateway/config.json",
+          "description": "Path to the local gateway config.json."
+        },
+        "chatgptUsage.refreshIntervalMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 60,
+          "description": "How often to refresh ChatGPT usage."
+        }
+      }
+    }
+  }
+}

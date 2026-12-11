@@ -1,0 +1,27 @@
+{
+  "host": "127.0.0.1",
+  "port": 8317,
+  "api_keys": ["REPLACE_WITH_RANDOM_LOCAL_KEY"],
+  "auth_dir": "auth",
+  "upstream_base_url": "https://chatgpt.com/backend-api/codex",
+  "fast_mode": false,
+  "model_map": {
+    "gpt-6.1-sol": "gpt-6.1-sol",
+    "claude-opus-5-5": "gpt-6.1-sol",
+    "claude-sonnet-5": "gpt-6.1-sol",
+    "claude-haiku-4-5-20251001": "gpt-6.1-sol"
+  },
+  "extra_allowed_models": [],
+  "claude_fallback_model": "gpt-6.1-sol",
+  "strict_models": true,
+  "default_model": "gpt-6.1-sol",
+  "timeout_seconds": 1800,
+  "reasoning_output_tokens": 128000,
+  "default_reasoning_effort": "xhigh",
+  "model_max_output_tokens": 128000,
+  "models_cache_ttl_seconds": 600,
+  "claude_code_discovery": true,
+  "sync_model_picker": true,
+  "client_context_tokens": 272000,
+  "log_file": "logs/gateway.log"
+}

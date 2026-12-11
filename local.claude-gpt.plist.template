@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Автозапуск шлюза при входе в macOS.
+     Установить из корня репозитория:
+       mkdir -p logs
+       sed "s|__GATEWAY_DIR__|$(pwd)|g" local.claude-gpt.plist.template > ~/Library/LaunchAgents/local.claude-gpt.plist
+       launchctl load ~/Library/LaunchAgents/local.claude-gpt.plist
+     Убрать:
+       launchctl unload ~/Library/LaunchAgents/local.claude-gpt.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.claude-gpt</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__GATEWAY_DIR__/start.sh</string>
+    <string>--foreground</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__GATEWAY_DIR__/logs/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__GATEWAY_DIR__/logs/launchd.err.log</string>
+</dict>
+</plist>

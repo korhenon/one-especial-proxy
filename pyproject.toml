@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-gpt-gateway"
+version = "0.1.0"
+description = "Local Anthropic Messages API to OpenAI Responses API gateway for Claude Code (ChatGPT OAuth / SIWC)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+tls = ["certifi>=2024.2.2"]
+
+[project.scripts]
+claude-gpt-gateway = "claude_gpt_gateway.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["claude_gpt_gateway*"]

@@ -1,0 +1,25 @@
+# Local API keys and OAuth credentials
+/config.json
+/auth/
+
+# Runtime output
+logs/
+*.log
+*.pid
+*.lock
+
+# Python caches, environments, and packaging
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# OS, IDE, and built extension artifacts
+.DS_Store
+*.vsix
+.vscode/
+.idea/

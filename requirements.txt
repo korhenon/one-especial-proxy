@@ -1,0 +1,15 @@
+# Шлюз claude-gpt-gateway написан на чистом stdlib Python 3.10+ —
+# обязательных зависимостей нет.
+#
+# Единственный рекомендуемый пакет — CA-сертификаты. На macOS с Python из
+# python.org системные сертификаты не подхватываются автоматически, из-за чего
+# OAuth-вход и запросы падают с:
+#   ssl.SSLCertVerificationError: CERTIFICATE_VERIFY_FAILED
+# Шлюз автоматически использует certifi, если он установлен.
+#
+# Установка:
+#   python3 -m pip install -r requirements.txt
+# Альтернатива без pip (для python.org на macOS):
+#   "/Applications/Python 3.x/Install Certificates.command"
+
+certifi>=2024.2.2
